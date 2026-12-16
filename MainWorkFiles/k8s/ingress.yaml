@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: application}
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: student-NN.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: application
+                port: {number: 80}
